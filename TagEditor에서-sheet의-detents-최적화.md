@@ -18,8 +18,8 @@
 <td align="center">포커싱 ON - 태그 레이아웃
 </tr>
 <tr>
-<td><img width="400" alt="image" src="https://github.com/user-attachments/assets/9a386ec0-8f59-403b-a876-b22457e4eaa1" />
-<td><img width="400" alt="image" src="https://github.com/user-attachments/assets/2604874e-b8c6-4dcb-8ee3-a9a7bc9918e8" />
+<td><img width="400" alt="image" src="https://github.com/user-attachments/assets/2d2bfa1d-b540-46fe-848e-abcd930118c9" />
+<td><img width="400" alt="image" src="https://github.com/user-attachments/assets/29806c7d-ab62-4d9a-ba12-4aa6bafcba8b" />
 </tr>
 <td align="center">포커싱 OFF - 태그 입력
 <td align="center">포커싱 OFF - 태그 레이아웃
