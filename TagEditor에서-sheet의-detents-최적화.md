@@ -55,11 +55,11 @@ SwiftUI의 레이아웃 시스템에서 자식 뷰의 크기를 상위 뷰로 �
 
 ## 3. 최종 높이 산출 (Calculation Logic)
 
-최종적으로 시트에 적용될 높이(`sheetHeight`)는 앞서 측정한 두 영역의 높이와 사이 간격(Spacing)을 합산하여 결정됩니다.
+최종적으로 시트에 적용될 높이(`sheetHeight`)는 앞서 측정한 두 영역의 높이와 사이 간격(spacing)을 합산하여 결정됩니다.
 
-> **수식:** `sheetHeight = fieldHeight + tagsHeight + Spacing`
+> **수식:** `sheetHeight = fieldHeight + tagsHeight + spacing`
 
-- **Spacing 처리:**
+- **spacing 처리:**
 `VStack`의 `spacing` 속성을 고려하여, 태그가 존재할 때만 간격 값(`8`)을 더해줍니다. <br>
 태그가 비어있다면 간격을 0으로 처리하여 불필요한 공백을 제거합니다.
 
@@ -81,5 +81,5 @@ sheetHeight = fieldHeight + tagsHeight + (tags.isEmpty ? 0 : spacing)
 
 - **sheet 자체의 safeArea:**
 
-상단의 표를 보면 알 수 있듯이, 태그 유무에 따라 키보드와 입력 필드 간의 간격(Spacing)이 다릅니다. <br>
+상단의 표를 보면 알 수 있듯이, 태그 유무에 따라 키보드와 입력 필드 간의 간격(spacing)이 다릅니다. <br>
 해결 방법을 찾기 위해 노력했지만, SwiftUI, 혹은 UIKit에서 sheet 내부의 safeArea를 조절하는 방법을 찾지 못해 UI의 부조화가 나타나고 있습니다. 
