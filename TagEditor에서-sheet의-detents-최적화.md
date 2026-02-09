@@ -70,7 +70,7 @@ sheetHeight = fieldHeight + tagsHeight + (tags.isEmpty ? 0 : spacing)
 
 이 계산된 값은 `.presentationDetents([.height(sheetHeight)])` Modifier에 전달되어 시트의 높이를 즉시 업데이트합니다.
 
-## 4. 한계 (Limitations)
+## 4. 한계
 
 이러한 동적 측정 방식은 사용자 경험(UX) 측면에서 콘텐츠에 딱 맞는 높이를 제공하지만, 기술적인 한계와 고려해야 할 사항이 존재합니다.
 - **비동기 업데이트의 복잡성:**
