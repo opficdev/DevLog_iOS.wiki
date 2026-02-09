@@ -14,8 +14,8 @@
 <img width="400" alt="image" src="https://github.com/user-attachments/assets/d74f878a-818f-49c2-8f93-9dd07abe46c4" />
 </tr>
 <tr>
-<td align="center">
-<td align="center">
+<td align="center">포커싱 ON - 태그 입력
+<td align="center">포커싱 ON - 태그 레이아웃
 </tr>
 <tr>
 <td><img width="400" alt="image" src="https://github.com/user-attachments/assets/9a386ec0-8f59-403b-a876-b22457e4eaa1" />
