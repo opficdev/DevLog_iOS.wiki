@@ -49,3 +49,16 @@ func reduce(with action: Action) -> [SideEffect] {
 - reduce() 메서드를 통해 run() 메서드를 호출하기 위해 SideEffect를 반환
 - run() 메서드에서 딜레이 (Task.sleep(for: .seconds(0.1)) 사용)를 추가하여 딜레이를 0.1초 추가
 - 딜레이 후 send() 메서드를 호출하여 reduce() 메서드에서 `fullScreenCover`의 `isPresented`를 관리하는 상태값을 변경함으로서 문제 해결
+
+```swift
+func run(_ effect: SideEffect) {
+    switch effect {
+    // ...
+    case .showTodoEditorAfterDelay(let delay):
+        Task {
+            try? await Task.sleep(for: .seconds(delay))
+            send(.setShowTodoEditor(true))
+	    }
+    }
+}
+```
