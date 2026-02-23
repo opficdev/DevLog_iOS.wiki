@@ -2,3 +2,5 @@
 [TagEditor에서 sheet의 detents 최적화](https://github.com/opficdev/SwiftUI_DevLog/wiki/TagEditor에서-sheet의-detents-최적화)
 [PushNotificationView의 푸시 알람 기록 UNDO 과정-V1](https://github.com/opficdev/SwiftUI_DevLog/wiki/PushNotificationView의-푸시-알람-기록-UNDO-과정-V1) <br>
 [PushNotificationView의 푸시 알람 기록 UNDO 과정-V2](https://github.com/opficdev/SwiftUI_DevLog/wiki/PushNotificationView의-푸시-알람-기록-UNDO-과정%E2%80%90V2)
+[Publishing 상태 변환에 따른 에러 해결하기]
+(https://github.com/opficdev/SwiftUI_DevLog/wiki/HomeViewModel에서의-동시다발적인-Publishing-상태-변환에-따른-에러-해결하기)
