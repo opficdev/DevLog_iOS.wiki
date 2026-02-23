@@ -1,7 +1,7 @@
 > [!NOTE]
 > 본 문서는 iOS 17 이하일 때, `sheet`, `fullScreenCover` 등의 모달의 `isPresented` 플래그가 동시에 변경되었을 때 생기는 문제에 대해 해결방법을 작성한 문서입니다
 
-- [해결 PR](https://github.com/opficdev/SwiftUI_DevLog/pull/116/changes)
+- [해결 커밋](https://github.com/opficdev/SwiftUI_DevLog/pull/116/changes/aae706099ccf97be5e1251b1fbf6d1b99e50cf95)
 
 ## 1. 문제 상황
 - iOS 16, 17에서 `sheet`와 `fullScreenCover`를 관리하는 `isPresented` 파라미터 상태를 동시에 변경함
