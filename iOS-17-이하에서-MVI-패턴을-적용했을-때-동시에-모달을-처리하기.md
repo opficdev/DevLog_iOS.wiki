@@ -58,7 +58,7 @@ func run(_ effect: SideEffect) {
     // ...
     case .showTodoEditorAfterDelay(let delay):
         Task {
-            try? await Task.sleep(for: .seconds(delay))
+            try await Task.sleep(for: .seconds(delay))
             send(.setShowTodoEditor(true))
 	    }
     }
