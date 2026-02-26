@@ -28,8 +28,8 @@
 1. `scheduleTodoReminder` (Scheduler, 5분 간격)
 2. 사용자별 설정(`users/{uid}/userData/settings`) 조회
 3. 사용자 로컬시간이 설정 시간 윈도우에 포함되는지 검사
-4. 내일 마감 Todo 조회 후 Cloud Tasks enqueue
-5. `sendPushNotification`가 태스크를 받아
+4. 내일 마감 Todo 조회 후 `notificationTasks/{taskId}` 문서 생성 + Cloud Tasks에는 `taskId` enqueue
+5. `sendPushNotification`가 `taskId`로 task 문서를 조회해
    - Firestore `notifications` 저장
    - 가능한 경우 FCM 발송
 
@@ -88,6 +88,18 @@
 - 해결 방향:
   - Firestore 알림 기록을 먼저 저장하도록 하여 UI/라우팅 검증 가능하게 구성
 
+### 이슈 G: Cloud Task payload 신뢰 경계 + Firestore 경로 주입 가능성
+- 증상/리스크:
+  - `sendPushNotification`가 task payload의 `userId`, `todoId`를 그대로 Firestore 경로에 사용
+  - 오동작한 Task/IAM 누수 상황에서 임의 `userId` 기반 접근 시도 가능
+- 해결:
+  1. Cloud Task payload에서 `userId/todoId` 제거, `taskId`만 전달
+  2. 스케줄 함수가 `notificationTasks/{taskId}` 문서를 서버에서 생성하고 enqueue
+  3. `sendPushNotification`는 `taskId`로 문서를 조회해 실제 데이터 사용
+  4. `taskId` 포맷 검증, `userId/todoId`의 path separator(`/`) 검증 추가
+  5. 중복 방지는 기존 결정적 키(`{todoId}_{dueDateKey}`) 유지, `create()`로 원자성 보장
+  6. 처리 완료 후 `notificationTasks/{taskId}` 정리(delete)
+
 ## 5) 현재 동작 정책
 
 - 스케줄: 5분 단위 (`*/5 * * * *`)
@@ -98,7 +110,8 @@
   - 미완료(`isCompleted == false`)
   - 유저 로컬 기준 “내일”에 해당하는 `dueDate`
 - 중복 방지:
-  - 문서 ID: `todoReminder_{todoId}_{dueDateKey}`
+  - 문서 ID: `{todoId}_{dueDateKey}`
+  - `create()` 사용으로 동시 실행에도 원자적으로 1회만 생성
 - 알림 저장:
   - FCM 성공 여부와 무관하게 Firestore 기록 유지
 
