@@ -5,4 +5,5 @@
 [Publishing 상태 변환에 따른 에러 해결하기](https://github.com/opficdev/SwiftUI_DevLog/wiki/HomeViewModel에서의-동시다발적인-Publishing-상태-변환에-따른-에러-해결하기)
 [iOS 17 이하에서 모달의 isPresented 관리하기](https://github.com/opficdev/SwiftUI_DevLog/wiki/iOS-17-이하에서-MVI-패턴을-적용했을-때-동시에-모달을-처리하기) <br>
 [LPMetadataProvider로 웹페이지 썸네일 가져오기](https://github.com/opficdev/SwiftUI_DevLog/wiki/LPMetadataProvider로-웹페이지-썸네일-가져오기) <br>
-[Todo-리마인더-구현-트러블슈팅](https://github.com/opficdev/SwiftUI_DevLog/wiki/Todo-리마인더-구현-트러블슈팅)
+[Todo-리마인더-구현-트러블슈팅](https://github.com/opficdev/SwiftUI_DevLog/wiki/Todo-리마인더-구현-트러블슈팅) <br>
+[iOS 17 .searchable 포커싱 이슈 해결기](https://github.com/opficdev/SwiftUI_DevLog/wiki/iOS-17-.searchable-포커싱-이슈-해결기)
