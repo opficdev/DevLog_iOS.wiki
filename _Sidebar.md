@@ -7,3 +7,6 @@
 [LPMetadataProvider로 웹페이지 썸네일 가져오기](https://github.com/opficdev/SwiftUI_DevLog/wiki/LPMetadataProvider로-웹페이지-썸네일-가져오기) <br>
 [Todo-리마인더-구현-트러블슈팅](https://github.com/opficdev/SwiftUI_DevLog/wiki/Todo-리마인더-구현-트러블슈팅) <br>
 [iOS 17 .searchable 포커싱 이슈 해결기](https://github.com/opficdev/SwiftUI_DevLog/wiki/iOS-17-.searchable-포커싱-이슈-해결기)
+
+## 학습 정리
+[PreferenceKey](https://github.com/opficdev/SwiftUI_DevLog/wiki/PreferenceKey)
