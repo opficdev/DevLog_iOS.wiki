@@ -7,7 +7,8 @@
 <table>
 <tr>
 <td><img width="300" alt="image" src="https://github.com/user-attachments/assets/9759a97e-fc47-4956-a90d-63141d89ef43" />
-<td><img width="300" alt="image" src="https://github.com/user-attachments/assets/82c6f295-04d7-4f62-8036-a39097182b0c" />
+<td><img width="300" alt="image" src="https://github.com/user-attachments/assets/d3ca1493-75e4-42d4-9ccd-f79609adad4a" />
+
 </tr>
 <tr>
 <td align="center">개선 전
@@ -17,12 +18,12 @@
 
 ### 문제 정의
 
-- 네비게이션 바의 배경색을 `.secondarySystemBackground`로 변경하고, 하단 경계선(shadow)을 제거하고자 함.
+- 네비게이션 바의 배경색을 `.systemBackground`로 변경하고, 하단 경계선(shadow)을 제거하고자 함.
 - iOS 26+에서는 Liquid Glass 등 새로운 디자인이 적용되므로, iOS 17/18에서만 커스텀 적용이 필요.
 
 ### 시도 1: toolbarBackground modifier
 
-- `.toolbarBackground(.visible, for: .navigationBar)`와 `.toolbarBackground(Color(.secondarySystemBackground), for: .navigationBar)` 적용.
+- `.toolbarBackground(.visible, for: .navigationBar)`와 `.toolbarBackground(Color(.systemBackground), for: .navigationBar)` 적용.
 - 배경색은 변경되나, 하단 경계선(shadow)을 숨기는 SwiftUI modifier가 존재하지 않음.
 
 ### 시도 2: UINavigationBar.appearance() (프록시)
