@@ -6,8 +6,8 @@
 
 <table>
 <tr>
-<td><img width="400" alt="image" src="https://github.com/user-attachments/assets/9759a97e-fc47-4956-a90d-63141d89ef43" />
-<td><img width="400" alt="image" src="https://github.com/user-attachments/assets/82c6f295-04d7-4f62-8036-a39097182b0c" />
+<td><img width="300" alt="image" src="https://github.com/user-attachments/assets/9759a97e-fc47-4956-a90d-63141d89ef43" />
+<td><img width="300" alt="image" src="https://github.com/user-attachments/assets/82c6f295-04d7-4f62-8036-a39097182b0c" />
 </tr>
 <tr>
 <td align="center">개선 전
