@@ -1,3 +1,7 @@
+> [!NOTE]
+> headerView와 연계되는 내비게이션바의 UI를 개선하기 위한 시도를 작성하였습니다.<br>
+> 이 문서를 읽기 전 [해당 문서](https://github.com/opficdev/SwiftUI_DevLog/wiki/TodoListView-헤더-트러블슈팅-%E2%80%90-스크롤-조정)를 먼저 읽고 오는 것을 추천합니다.
+
 ### 문제 정의
 
 - 네비게이션 바의 배경색을 `.secondarySystemBackground`로 변경하고, 하단 경계선(shadow)을 제거하고자 함.
