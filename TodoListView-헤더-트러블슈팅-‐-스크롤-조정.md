@@ -1,5 +1,6 @@
 > [!NOTE]
-> Section의 header 파라미터의 한계를 체감하고 `safeAreaInset(edge: .top)`을 사용하여 UI를 개선하기 위한 시도를 작성하였습니다
+> Section의 header 파라미터의 한계를 체감하고 `safeAreaInset(edge: .top)`을 사용하여 UI를 개선하기 위한 시도를 작성하였습니다 <br>
+> [해결 PR](https://github.com/opficdev/SwiftUI_DevLog/pull/189)
 
 ## 문제 정의
 
