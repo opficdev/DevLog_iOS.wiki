@@ -6,9 +6,16 @@
 
 <table>
 <tr>
-<td><img width="300" alt="image" src="https://github.com/user-attachments/assets/9759a97e-fc47-4956-a90d-63141d89ef43" />
-<td><img width="300" alt="image" src="https://github.com/user-attachments/assets/d3ca1493-75e4-42d4-9ccd-f79609adad4a" />
+<td>
 
+https://github.com/user-attachments/assets/fb226429-2770-4ebb-92b6-f29d849f1a80
+
+</td>
+<td>
+
+https://github.com/user-attachments/assets/88cc2c8a-a059-4ba0-89a7-a9284889179f
+
+</td>
 </tr>
 <tr>
 <td align="center">개선 전
