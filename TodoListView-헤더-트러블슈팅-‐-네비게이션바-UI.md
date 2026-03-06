@@ -1,7 +1,8 @@
 > [!NOTE]
 > headerView와 연계되는 내비게이션바의 UI를 개선하기 위한 시도를 작성하였습니다.<br>
 > 이 문서를 읽기 전 [해당 문서](https://github.com/opficdev/SwiftUI_DevLog/wiki/TodoListView-헤더-트러블슈팅-%E2%80%90-스크롤-조정)를 먼저 읽고 오는 것을 추천합니다. <br>
-> [해결 PR](https://github.com/opficdev/SwiftUI_DevLog/pull/189)
+> [해결 PR](https://github.com/opficdev/SwiftUI_DevLog/pull/189) <br>
+> [사이드 이펙트 해결 PR](https://github.com/opficdev/SwiftUI_DevLog/pull/196)
 
 ### 개선 형태
 
