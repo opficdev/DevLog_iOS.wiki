@@ -7,7 +7,7 @@
 <td>
 <img width="400" alt="image" src="https://github.com/user-attachments/assets/5f1514e5-bba5-4873-9a13-1c85e4724184" />
 <td>
-<img width="400" alt="image" src="https://github.com/user-attachments/assets/12651d02-425f-41ab-9569-489231dba143" />
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/2c6efe6b-2550-4ba3-9c1d-075da704f898" />
 </tr>
 <tr>
 <td align="center">개선 전
