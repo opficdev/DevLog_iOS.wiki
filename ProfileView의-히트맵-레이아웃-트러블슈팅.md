@@ -1,6 +1,21 @@
 > [!NOTE]
 > 이 문서는 ProfileView에 있는 히트맵을 se와 같은 화면이 작은 기기에 대해 대응한 스토리를 작성한 문서입니다.
 
+## 개선 형태
+<table>
+<tr>
+<td>
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/5f1514e5-bba5-4873-9a13-1c85e4724184" />
+<td>
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/096f9f41-af66-4593-89e4-33a55103ede4" />
+</tr>
+<tr>
+<td align="center">개선 전
+<td align="center">개선 후
+</tr>
+
+</table>
+
 ## 문제 상황
 
 프로필 화면의 분기별 활동 히트맵이 **고정된 셀 크기**에 의존하고 있었고, 그래서 `iPhone SE` 같은 작은 기기에서 자연스럽게 줄어들지 못했다.
