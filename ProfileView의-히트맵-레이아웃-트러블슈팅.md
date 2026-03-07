@@ -1,5 +1,6 @@
 > [!NOTE]
-> 이 문서는 ProfileView에 있는 히트맵을 se와 같은 화면이 작은 기기에 대해 대응한 스토리를 작성한 문서입니다.
+> 이 문서는 ProfileView에 있는 히트맵을 se와 같은 화면이 작은 기기에 대해 대응한 스토리를 작성한 문서입니다.<br>
+> [해결 PR](https://github.com/opficdev/SwiftUI_DevLog/pull/209)
 
 ## 개선 형태
 <table>
