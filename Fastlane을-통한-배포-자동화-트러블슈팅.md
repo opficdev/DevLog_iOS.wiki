@@ -98,7 +98,7 @@ git push origin qa-local-1.0
 
 빌드 번호를 App Store Connect에서 조회하도록 바꾼 뒤, 로컬에서는 잘 되는데 CI에서는 아래와 같은 인증 오류가 발생
 
-> [!ERROR]
+> [!CAUTION]
 > Authentication credentials are missing or invalid.
 
 처음에는 `.p8` 키 파일 자체가 다른지 의심
@@ -126,7 +126,7 @@ git push origin qa-local-1.0
 
 로컬에서는 Fastlane 배포가 성공했지만, CI에서는 아카이브 단계에서 아래와 같은 오류가 반복됨
 
-> [!ERROR]
+> [!CAUTION]
 > No profiles for 'opfic.DevLog' were found
 > Xcode couldn't find any iOS App Development provisioning profiles matching 'opfic.DevLog'
 
