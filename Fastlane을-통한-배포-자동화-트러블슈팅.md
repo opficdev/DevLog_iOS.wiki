@@ -1,6 +1,7 @@
 ## 배경
 
-최초 목표:
+처음 목표는 두 가지였다.
+
 - TestFlight 배포는 개발 중간 결과를 빠르게 올릴 수 있어야 함
 - App Store 배포는 `develop` 브랜치를 `main`에 스쿼시 머지했을 때 자동으로 종료
 
@@ -36,6 +37,7 @@
 
 최종 방식은
 - `qa-*` 태그 푸시 시 TestFlight 배포
+- `qa-local-*` 태그 푸시 시 검증과 배포용 빌드만 수행하고 TestFlight 업로드는 생략
 - `workflow_dispatch`는 수동 실행용으로 유지
 
 이렇게 바꾸면 평소 개발 커밋은 일반 CI만 타고, QA 후보로 올릴 커밋만 명시적으로 태그를 붙여 TestFlight에 업로드 가능
@@ -46,7 +48,27 @@ git tag qa-1.0
 git push origin qa-1.0
 ```
 
+```bash
+# 업로드 없이 QA 빌드만 검증하고 싶을 때
+git tag qa-local-1.0
+git push origin qa-local-1.0
+```
+
 이 흐름으로 바꾸면서 TestFlight 업로드 대상이 훨씬 명확해짐
+
+그리고 `qa-*` 태그 배포 흐름도 한 번 더 정리했다.
+
+처음에는 태그를 푸시하면 Fastlane 안에서 build와 upload가 한 번에 이어졌음
+
+이 방식은 실제 업로드용 archive가 실패했을 때 로그 해석이 애매하고, 배포 단계와 검증 단계의 경계도 흐려짐
+
+그래서 현재는 아래 순서로 분리
+
+1. 먼저 일반 CI와 동일한 Debug 시뮬레이터 빌드 검증 수행
+2. 그 다음 Fastlane으로 실제 TestFlight용 archive와 export 수행
+3. 마지막으로 업로드 가능한 태그일 때만 App Store Connect 업로드 수행
+
+즉 `qa-*` 태그는 검증 성공 후에만 업로드 단계로 넘어가고, `qa-local-*` 태그는 같은 검증과 배포용 빌드까지 확인하되 업로드만 생략
 
 ## 빌드 번호 문제
 
@@ -76,7 +98,7 @@ git push origin qa-1.0
 
 빌드 번호를 App Store Connect에서 조회하도록 바꾼 뒤, 로컬에서는 잘 되는데 CI에서는 아래와 같은 인증 오류가 발생
 
-> [!CAUTION]
+> [!ERROR]
 > Authentication credentials are missing or invalid.
 
 처음에는 `.p8` 키 파일 자체가 다른지 의심
@@ -104,7 +126,7 @@ git push origin qa-1.0
 
 로컬에서는 Fastlane 배포가 성공했지만, CI에서는 아카이브 단계에서 아래와 같은 오류가 반복됨
 
-> [!CAUTION]
+> [!ERROR]
 > No profiles for 'opfic.DevLog' were found
 > Xcode couldn't find any iOS App Development provisioning profiles matching 'opfic.DevLog'
 
@@ -219,6 +241,7 @@ TestFlight 흐름이 정리된 뒤에는 `main` 배포 자동화도 다시 정�
 최종적으로 정리된 운영 방식:
 - TestFlight
   - `qa-*` 태그 푸시 시 배포
+  - `qa-local-*` 태그 푸시 시 업로드 없이 검증과 배포용 빌드까지만 수행
   - 필요하면 `workflow_dispatch`로 수동 실행 가능
 - App Store
   - `develop` -> `main` 스쿼시 머지 시 자동 배포
