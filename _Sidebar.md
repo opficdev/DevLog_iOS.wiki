@@ -7,8 +7,8 @@
 [iOS 17 이하에서 모달의 isPresented 관리하기](https://github.com/opficdev/SwiftUI_DevLog/wiki/iOS-17-이하에서-MVI-패턴을-적용했을-때-동시에-모달을-처리하기) <br>
 [LPMetadataProvider로 웹페이지 썸네일 가져오기](https://github.com/opficdev/SwiftUI_DevLog/wiki/LPMetadataProvider로-웹페이지-썸네일-가져오기) <br>
 [Todo-리마인더-구현-트러블슈팅](https://github.com/opficdev/SwiftUI_DevLog/wiki/Todo-리마인더-구현-트러블슈팅) <br>
-[iOS 17 .searchable 포커싱 이슈 해결기](https://github.com/opficdev/SwiftUI_DevLog/wiki/iOS-17-.searchable-포커싱-이슈-해결기)
-[TodoListView 헤더 트러블슈팅-스크롤 조정](https://github.com/opficdev/SwiftUI_DevLog/wiki/TodoListView-헤더-트러블슈팅-%E2%80%90-스크롤-조정)
+[iOS 17 .searchable 포커싱 이슈 해결기](https://github.com/opficdev/SwiftUI_DevLog/wiki/iOS-17-.searchable-포커싱-이슈-해결기) <br>
+[TodoListView 헤더 트러블슈팅-스크롤 조정](https://github.com/opficdev/SwiftUI_DevLog/wiki/TodoListView-헤더-트러블슈팅-%E2%80%90-스크롤-조정) <br>
 [TodoListView 헤더 트러블슈팅-내비게이션바](https://github.com/opficdev/SwiftUI_DevLog/wiki/TodoListView-헤더-트러블슈팅-%E2%80%90-네비게이션바-UI) <br>
 [Fastlane을 통한 배포 자동화 트러블슈팅](https://github.com/opficdev/SwiftUI_DevLog/wiki/Fastlane을-통한-배포-자동화-트러블슈팅)
 
