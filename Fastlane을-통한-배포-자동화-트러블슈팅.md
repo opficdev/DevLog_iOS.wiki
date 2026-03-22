@@ -3,21 +3,14 @@
 처음 목표는 두 가지였다.
 
 - TestFlight 배포는 개발 중간 결과를 빠르게 올릴 수 있어야 함
-- App Store 배포는 `develop` 브랜치를 `main`에 스쿼시 머지했을 때 자동으로 종료
+- App Store 배포는 `develop` 브랜치 PR이 `main`에 merge 되었을 때 자동으로 종료
+- `main` 배포가 끝난 뒤 GitHub Release까지 자동으로 생성 가능
 
-여기에 추가로, `main` 배포가 끝난 뒤 GitHub Release까지 자동으로 생성 가능
-
-최종적으로 원하는 흐름은 아래와 같음
-
-- `qa-*` 태그를 푸시하면 TestFlight 업로드
-- `develop` -> `main` 스쿼시 머지 후 App Store Connect 배포
-- App Store 배포가 끝나면 `v<MARKETING_VERSION>` 형태의 GitHub Release 생성
-
-하지만 실제로 구성하는 과정에서 서명, 프로비저닝, App Store Connect 인증, 빌드 번호 정책까지 여러 문제가 발생
+구성하는 과정에서 서명, 프로비저닝, App Store Connect 인증, 빌드 번호 정책까지 여러 문제가 발생
 
 ## 처음 겪은 문제
 
-처음에는 `develop` 브랜치에 푸시할 때마다 TestFlight 배포가 자동으로 실행되도록 구현
+`develop` 브랜치에 푸시할 때마다 TestFlight 배포가 자동으로 실행되도록 구현
 
 이 방식은 겉보기에는 괜찮았지만 금방 문제가 드러남
 
@@ -30,12 +23,16 @@
 
 ## 트리거 전략 변경
 
-이 문제를 해결하기 위해 TestFlight 트리거를 브랜치 기반에서 태그 기반으로 교체
+이 문제를 해결하기 위해 TestFlight 트리거 전략을 한 번 더 조정
 
-기존 방식
+### v1. 브랜치 푸시 기반
+
 - `develop` 브랜치 푸시 시 자동 TestFlight 배포
 
-최종 방식은
+처음 방식은 단순했지만, 평소 개발 커밋과 QA 대상 빌드가 섞이기 쉬웠다.
+
+### v2. 태그 관리 기반
+
 - `qa-*` 태그 푸시 시 TestFlight 배포
 - `qa-local-*` 태그 푸시 시 검증과 배포용 빌드만 수행하고 TestFlight 업로드는 생략
 - `workflow_dispatch`는 수동 실행용으로 유지
@@ -56,19 +53,30 @@ git push origin qa-local-1.0
 
 이 흐름으로 바꾸면서 TestFlight 업로드 대상이 훨씬 명확해짐
 
-그리고 `qa-*` 태그 배포 흐름도 한 번 더 정리했다.
+하지만 태그 기반 운영은 결국 변경되었는데, 그 이유는 다음과 같다
 
-처음에는 태그를 푸시하면 Fastlane 안에서 build와 upload가 한 번에 이어졌음
+- 태그는 한 번 생성하면 관리하기가 어려웠음
+- 태그를 따로 관리하려면 매번 App Store Connect에서 현재 빌드 번호를 확인하고, 다음 빌드 번호를 인지한 상태로 태그를 작성해야 하는 번거로움이 있었음
 
-이 방식은 실제 업로드용 archive가 실패했을 때 로그 해석이 애매하고, 배포 단계와 검증 단계의 경계도 흐려짐
+### 현재. 라벨 관리 기반
 
-그래서 현재는 아래 순서로 분리
+- `develop` 대상 PR이 merge되고 `qa` 라벨이 있으면 TestFlight 배포
+- `develop` 대상 PR이 merge되고 `qa-local` 라벨이 있으면 검증과 배포용 빌드만 수행하고 TestFlight 업로드는 생략
 
-1. 먼저 일반 CI와 동일한 Debug 시뮬레이터 빌드 검증 수행
-2. 그 다음 Fastlane으로 실제 TestFlight용 archive와 export 수행
-3. 마지막으로 업로드 가능한 태그일 때만 App Store Connect 업로드 수행
+그래서 지금은 배포 대상을 태그로 분리하지 않고, merge 대상 PR에 라벨을 붙여 의도를 표현하도록 정리했다.
 
-즉 `qa-*` 태그는 검증 성공 후에만 업로드 단계로 넘어가고, `qa-local-*` 태그는 같은 검증과 배포용 빌드까지 확인하되 업로드만 생략
+이 흐름으로 바꾸면서 TestFlight 업로드 대상이 훨씬 명확해짐
+
+현재 workflow는 아래 순서로 동작한다.
+
+1. `develop` 대상 PR이 merge 되었는지 확인
+2. PR에 `qa` 또는 `qa-local` 라벨이 있는지 확인
+3. merge commit을 checkout
+4. `bundle exec fastlane testflight_build_only` 실행
+5. `qa-local` 라벨이면 업로드를 생략
+6. `qa` 라벨이면 `bundle exec fastlane upload_testflight_build` 실행
+
+즉 `qa` 라벨은 build 후 TestFlight 업로드까지 수행하고, `qa-local` 라벨은 같은 build까지만 확인한다.
 
 ## 빌드 번호 문제
 
@@ -130,15 +138,9 @@ git push origin qa-local-1.0
 > No profiles for 'opfic.DevLog' were found
 > Xcode couldn't find any iOS App Development provisioning profiles matching 'opfic.DevLog'
 
-처음에는 `match appstore`만 있으면 될 것처럼 보였지만, 실제로는 그렇지 않음
+당시에는 `match appstore`만으로는 해결되지 않았고, 아래 방식으로 대응했었다.
 
-이 프로젝트에서는:
-- 아카이브 단계에 Development 서명 컨텍스트가 필요
-- export 단계에는 App Store 프로파일이 필요
-
-즉 `appstore` 하나만으로는 부족함
-
-이 문제를 해결한 방식:
+당시 해결한 방식:
 - `match(type: "development")`
 - `match(type: "appstore")`
 
@@ -164,6 +166,19 @@ git push origin qa-local-1.0
 즉 앱 타깃에 한해서만 수동 서명 설정을 적용하고, Swift Package 타깃들까지 전역으로 건드리지는 않게 구성
 
 이게 중요한 이유는, 전역 `xcargs`로 코드사인 관련 값을 강제로 넣으면 Firebase나 GoogleUtilities 같은 Swift Package 타깃까지 같은 설정을 먹어버려 오히려 더 많은 서명 충돌을 만든다는 점 때문
+
+현재 확인되는 사실은 아래와 같다.
+
+- 현재 `Fastfile`은 `match(type: "appstore")`만 사용한다.
+- CI에서는 `Release` 설정에 대해 `Apple Distribution`과 App Store 프로파일을 수동으로 지정한다.
+- 프로젝트의 기본 `Release` 설정은 여전히 `Apple Development`와 `Automatic`으로 남아 있다.
+- 그럼에도 현재 구성은 실제로 동작하고 있다.
+
+다만 왜 현재는 `development` 없이도 동작하는지에 대해서는 아직 확정적으로 설명하지 않았다.
+
+- 과거에는 `development + appstore` 조합으로 문제를 해결한 이력이 있음
+- 현재는 `appstore` 중심 구성과 CI 수동 보정으로 동작 중임
+- 두 상태 차이가 정확히 왜 발생하는지는 추가 확인 전까지 단정하지 않음
 
 ## TestFlight 업로드 검증
 
@@ -212,7 +227,6 @@ TestFlight 흐름이 정리된 뒤에는 `main` 배포 자동화도 다시 정�
 
 현재 App Store 배포는 다음 조건으로 동작
 - `develop` 브랜치 PR이 `main`에 merge
-- merge 방식은 스쿼시 머지 기준
 - merge commit을 checkout
 - 기존 TestFlight 빌드를 재사용해서 `fastlane release` 실행
 
@@ -226,7 +240,7 @@ TestFlight 흐름이 정리된 뒤에는 `main` 배포 자동화도 다시 정�
 - 배포 후 생성되는 태그: `v1.0`
 - GitHub Release 제목도 `v1.0`
 
-즉 `main` 배포는 버전 단위의 정식 릴리즈로 남고, TestFlight는 `qa-*` 태그 기반의 QA 배포로 분리
+즉 `main` 배포는 버전 단위의 정식 릴리즈로 남고, TestFlight는 `qa` 또는 `qa-local` 라벨 기반의 QA 배포로 분리
 
 ## 최종 정리
 
@@ -240,11 +254,10 @@ TestFlight 흐름이 정리된 뒤에는 `main` 배포 자동화도 다시 정�
 
 최종적으로 정리된 운영 방식:
 - TestFlight
-  - `qa-*` 태그 푸시 시 배포
-  - `qa-local-*` 태그 푸시 시 업로드 없이 검증과 배포용 빌드까지만 수행
-  - 필요하면 `workflow_dispatch`로 수동 실행 가능
+  - `develop` 대상 PR이 merge되고 `qa` 라벨이 있으면 `testflight_build_only` 후 `upload_testflight_build` 실행
+  - `develop` 대상 PR이 merge되고 `qa-local` 라벨이 있으면 업로드 없이 `testflight_build_only`만 수행
 - App Store
-  - `develop` -> `main` 스쿼시 머지 시 자동 배포
+  - `develop` 브랜치 PR이 `main`에 merge되면 자동 배포
   - 현재 버전의 최신 TestFlight 빌드를 재사용해서 제출
 - GitHub Release
   - App Store 배포 후 `v<MARKETING_VERSION>` 형식으로 자동 생성
