@@ -1,5 +1,5 @@
 ## 문제 해결 경험
-[TagEditor에서 sheet의 detents 최적화(Deprecated)](https://github.com/opficdev/SwiftUI_DevLog/wiki/TagEditor에서-sheet의-detents-최적화)
+[TagEditor에서 sheet의 detents 최적화(Deprecated)](https://github.com/opficdev/SwiftUI_DevLog/wiki/TagEditor에서-sheet의-detents-최적화) <br>
 [PushNotificationView의 푸시 알람 기록 UNDO 과정-V1](https://github.com/opficdev/SwiftUI_DevLog/wiki/PushNotificationView의-푸시-알람-기록-UNDO-과정%E2%80%90V1) <br>
 [PushNotificationView의 푸시 알람 기록 UNDO 과정-V2](https://github.com/opficdev/SwiftUI_DevLog/wiki/PushNotificationView의-푸시-알람-기록-UNDO-과정%E2%80%90V2) <br>
 [PushNotificationView의 푸시 알람 기록 UNDO 과정-V3(최종)](https://github.com/opficdev/SwiftUI_DevLog/wiki/PushNotificationView의-푸시-알람-기록-UNDO-과정%E2%80%90V3(최종)) <br>
