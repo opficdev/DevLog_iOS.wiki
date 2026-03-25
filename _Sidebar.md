@@ -10,7 +10,9 @@
 [iOS 17 .searchable 포커싱 이슈 해결기](https://github.com/opficdev/SwiftUI_DevLog/wiki/iOS-17-.searchable-포커싱-이슈-해결기) <br>
 [TodoListView 헤더 트러블슈팅-스크롤 조정](https://github.com/opficdev/SwiftUI_DevLog/wiki/TodoListView-헤더-트러블슈팅-%E2%80%90-스크롤-조정) <br>
 [TodoListView 헤더 트러블슈팅-내비게이션바](https://github.com/opficdev/SwiftUI_DevLog/wiki/TodoListView-헤더-트러블슈팅-%E2%80%90-네비게이션바-UI) <br>
+[Todo Response 트러블슈팅](https://github.com/opficdev/SwiftUI_DevLog/wiki/Todo-Reference-트러블슈팅) <br>
 [Fastlane을 통한 배포 자동화 트러블슈팅](https://github.com/opficdev/SwiftUI_DevLog/wiki/Fastlane을-통한-배포-자동화-트러블슈팅)
+
 
 ## 학습 정리
 [PreferenceKey](https://github.com/opficdev/SwiftUI_DevLog/wiki/PreferenceKey)
