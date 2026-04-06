@@ -16,5 +16,5 @@
 
 
 ## 학습 정리
-[PreferenceKey](https://github.com/opficdev/SwiftUI_DevLog/wiki/PreferenceKey)
+[PreferenceKey](https://github.com/opficdev/SwiftUI_DevLog/wiki/PreferenceKey) <br>
 [ScaledMetric](https://github.com/opficdev/SwiftUI_DevLog/wiki/ScaledMetric)
