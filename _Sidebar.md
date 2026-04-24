@@ -12,8 +12,8 @@
 [TodoListView 헤더 트러블슈팅-내비게이션바](https://github.com/opficdev/SwiftUI_DevLog/wiki/TodoListView-헤더-트러블슈팅-%E2%80%90-네비게이션바-UI) <br>
 [Todo Response 트러블슈팅](https://github.com/opficdev/SwiftUI_DevLog/wiki/Todo-Reference-트러블슈팅) <br>
 [Fastlane을 통한 배포 자동화 트러블슈팅](https://github.com/opficdev/SwiftUI_DevLog/wiki/Fastlane을-통한-배포-자동화-트러블슈팅) <br>
-[PushNotification·WebPage 삭제 리팩토링과 Swift Testing 적용](https://github.com/opficdev/SwiftUI_DevLog/wiki/PushNotification·WebPage-삭제-리팩토링과-Swift-Testing-적용)
-
+[PushNotification·WebPage 삭제 리팩토링과 Swift Testing 적용](https://github.com/opficdev/SwiftUI_DevLog/wiki/PushNotification·WebPage-삭제-리팩토링과-Swift-Testing-적용) <br>
+[푸시 알림 리스트 데이터 최신화 개선하기])https://github.com/opficdev/SwiftUI_DevLog/wiki/푸시-알림-리스트-데이터-최신화-개선하기)
 
 ## 학습 정리
 [PreferenceKey](https://github.com/opficdev/SwiftUI_DevLog/wiki/PreferenceKey) <br>
