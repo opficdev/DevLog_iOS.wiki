@@ -1,6 +1,6 @@
 > [!NOTE]
-> 이 문서는 TodoCategory preferences가 앱 최초 실행과 Todo 변경 흐름에서 중복 fetch되던 문제를 메모리 캐시와 Auth session 구독 흐름 정리로 개선한 기록임
-> 기존에는 앱 최초 실행 시 `fetchCategoryPreferences()`가 최대 7회 호출됐고 Todo 추가 또는 수정 이후에도 category resolve를 위해 네트워크 fetch가 반복됐음
+> 이 문서는 TodoCategory preferences가 앱 최초 실행과 Todo 변경 흐름에서 중복 fetch되던 문제를 메모리 캐시와 Auth session 구독 흐름 정리로 개선한 기록임 <br>
+> 기존에는 앱 최초 실행 시 `fetchCategoryPreferences()`가 최대 7회 호출됐고 Todo 추가 또는 수정 이후에도 category resolve를 위해 네트워크 fetch가 반복됐음 <br>
 > 개선 후에는 앱 세션 단위의 `MemoryCacheStore`를 통해 최초 1회만 fetch하도록 정리했고 초기 로딩 기준 preferences fetch를 7회에서 1회로 줄여 85.7% 감소시킴
 
 ## 개요
