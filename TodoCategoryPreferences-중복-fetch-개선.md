@@ -1,7 +1,7 @@
 > [!NOTE]
 > 이 문서는 TodoCategory preferences가 앱 최초 실행과 Todo 변경 흐름에서 중복 fetch되던 문제를 메모리 캐시와 Auth session 구독 흐름 정리로 개선한 기록임 <br>
-> 기존에는 앱 최초 실행 시 `fetchCategoryPreferences()`가 최대 7회 호출됐고 Todo 추가 또는 수정 이후에도 category resolve를 위해 네트워크 fetch가 반복됐음 <br>
-> 개선 후에는 앱 세션 단위의 `MemoryCacheStore`를 통해 최초 1회만 fetch하도록 정리했고 초기 로딩 기준 preferences fetch를 7회에서 1회로 줄여 85.7% 감소시킴
+> 기존에는 앱 최초 실행 시 `fetchCategoryPreferences()`가 최대 7회 호출됐고 캐시가 없는 상태에서는 Todo 추가 또는 수정 이후에도 category resolve를 위해 네트워크 fetch가 반복됐음 <br>
+> 개선 후에는 앱 세션 단위의 `MemoryCacheStore`를 통해 fetch 결과를 재사용하도록 정리했고 실제 앱 최초 실행 로그 기준 preferences fetch를 7회에서 1회로 줄여 85.7% 감소시킴 <br>
 
 ## 개요
 
@@ -14,8 +14,8 @@ Todo나 PushNotification 응답은 category를 raw id 형태로 내려줄 수 �
 문제는 이 데이터가 여러 흐름에서 공통으로 필요했다는 점임  
 기존에는 각 repository가 독립적으로 `fetchCategoryPreferences()`를 호출하고 있었음
 
-그 결과 앱 최초 실행 시 preferences fetch가 최대 7회 발생했음  
-Todo 추가 또는 수정 이후 다시 Todo를 조회하는 흐름에서도 preferences fetch가 반복적으로 발생했음
+그 결과 실제 앱 최초 실행 로그 기준 preferences fetch가 최대 7회 발생했음  
+캐시가 없는 상태에서는 Todo 추가 또는 수정 이후 다시 Todo를 조회하는 흐름에서도 preferences fetch가 반복적으로 발생할 수 있었음
 
 ## Before
 
@@ -46,7 +46,7 @@ TodoCategoryRepositoryImpl
 	-> RootViewModel session 반영
 	-> Todo 목록 조회
 	-> PushNotification 조회
-	-> Widget sync 흐름
+	-> 앱 내부 WidgetSessionSyncHandler 흐름
 	-> TodoCategory preferences 필요
 ```
 
@@ -88,10 +88,11 @@ session publisher의 구독 구조 자체를 함께 정리해야 했음
 
 ```text
 AuthSessionRepositoryImpl init
-	-> authService.observeSignedIn()
-	-> removeDuplicates()
-	-> cachePreferencesIfNeeded()
-	-> provider.publish(isSignedIn)
+	-> setupObservation()
+		-> authService.observeSignedIn()
+		-> removeDuplicates()
+		-> cachePreferencesIfNeeded()
+		-> provider.publish(isSignedIn)
 ```
 
 외부에 노출되는 `observeSignedIn()`은 더 이상 `authService` chain을 새로 만들지 않음  
@@ -108,13 +109,15 @@ ObserveAuthSessionUseCase
 ```text
 1. AuthService에서 로그인 상태 확인
 2. 로그인 상태 true면 preferences cache 확인
-3. cache miss면 fetchCategoryPreferences()
-4. fetch 성공 시 MemoryCacheStore 저장
-5. provider.publish(isSignedIn)
-6. RootViewModel과 WidgetSessionSyncHandler가 session state 수신
+3. cache miss면 fetchCategoryPreferences() 호출
+4. fetch 성공 시 MemoryCacheStore에 저장
+5. fetch 성공 여부와 관계없이 provider.publish(isSignedIn)으로 session state 방출
+6. RootViewModel과 앱 내부 WidgetSessionSyncHandler가 session state 수신
 ```
 
-presentation과 widget sync 흐름은 preferences 캐싱이 끝난 뒤의 session state를 받게 됨
+presentation과 앱 내부 widget sync 흐름은 캐시 확인 이후의 session state를 받게 됨  
+다만 preferences fetch가 실패해도 로그인 자체를 실패로 처리하지 않음  
+캐싱 실패는 session state 방출을 막지 않도록 구성함
 
 ## 캐싱 구조
 
@@ -163,7 +166,7 @@ TodoCategory.preferences
 
 | 대상 | 변경 내용 |
 |---|---|
-| `AuthSessionRepositoryImpl` | 로그인 세션 true 시 preferences 최초 캐싱 |
+| `AuthSessionRepositoryImpl` | 로그인 세션 true 시 preferences cache 확인 후 필요할 때 최초 fetch |
 | `TodoRepositoryImpl` | Todo category resolve 시 cache 우선 사용 |
 | `PushNotificationRepositoryImpl` | PushNotification category resolve 시 cache 우선 사용 |
 | `TodoCategoryRepositoryImpl` | preferences fetch와 update 시 cache 조회 및 최신화 |
@@ -181,7 +184,7 @@ Before:
 	-> TodoRepositoryImpl fetch
 	-> PushNotificationRepositoryImpl fetch
 	-> TodoCategoryRepositoryImpl fetch
-	-> Widget 관련 흐름 fetch
+	-> 앱 내부 WidgetSessionSyncHandler 관련 흐름 fetch
 	-> 기타 초기 조회 fetch
 
 결과: fetchCategoryPreferences() 최대 7회
@@ -206,13 +209,15 @@ After:
 
 ## 개선 결과
 
-앱 최초 실행 기준으로 `fetchCategoryPreferences()` 호출 횟수가 7회에서 1회로 감소함
+실제 앱 최초 실행 로그 기준으로 `fetchCategoryPreferences()` 호출 횟수가 7회에서 1회로 감소함
 
 | 시나리오 | 기존 | 개선 후 | 감소율 |
 |---|---:|---:|---:|
 | 앱 최초 실행 | 7회 | 1회 | 85.7% 감소 |
 | Todo 추가 후 재조회 | 1회 | 0회 | 100% 제거 |
 | Todo 수정 후 재조회 | 1회 | 0회 | 100% 제거 |
+
+위 Todo 추가/수정 수치는 preferences cache가 이미 채워진 앱 세션 기준임
 
 초기 로딩 감소율은 다음과 같음
 
@@ -236,7 +241,7 @@ Todo 추가 또는 수정을 N번 수행하는 세션으로 보면 다음과 같
 ```
 
 이번 개선은 초기 로딩에서만 효과가 있는 작업이 아님  
-앱 사용 중 반복적으로 발생하던 preferences fetch도 제거한 작업임
+앱 사용 중 반복적으로 발생하던 preferences fetch도 cache hit로 대체한 작업임
 
 ## 결과
 
@@ -246,9 +251,10 @@ Todo 추가 또는 수정을 N번 수행하는 세션으로 보면 다음과 같
 
 - 앱 최초 실행 시 preferences fetch 7회에서 1회로 감소
 - 초기 로딩 기준 네트워크 요청 85.7% 감소
-- Todo 추가 또는 수정 이후 발생하던 preferences fetch 제거
+- preferences cache가 채워진 이후 Todo 추가 또는 수정 후 재조회에서 preferences fetch 제거
 - Combine 구독마다 캐싱 side effect가 재실행될 수 있던 구조 개선
-- 캐싱 완료 이후 session state를 presentation과 widget 흐름에 방출
+- 캐시 확인 이후 session state를 presentation과 앱 내부 widget sync 흐름에 방출
+- preferences fetch 실패가 로그인 session state 방출을 막지 않도록 구성
 - repository 간 직접 의존 없이 공통 cache protocol 사용
 - TodoCategory preferences 수정 시 cache도 함께 최신화
 
