@@ -15,6 +15,7 @@
 [PushNotification·WebPage 삭제 리팩토링과 Swift Testing 적용](https://github.com/opficdev/SwiftUI_DevLog/wiki/PushNotification·WebPage-삭제-리팩토링과-Swift-Testing-적용) <br>
 [푸시 알림 리스트 데이터 최신화 개선하기](https://github.com/opficdev/SwiftUI_DevLog/wiki/푸시-알림-리스트-데이터-최신화-개선하기) <br>
 [웹페이지 썸네일 저장 작업 직렬화 개선 스토리](https://github.com/opficdev/SwiftUI_DevLog/wiki/웹페이지-썸네일-저장-작업-직렬화-개선-스토리)
+[SearchView-디바운스-실험](https://github.com/opficdev/SwiftUI_DevLog/wiki/SearchView-디바운스-실험)
 
 ## 학습 정리
 [PreferenceKey](https://github.com/opficdev/SwiftUI_DevLog/wiki/PreferenceKey) <br>
